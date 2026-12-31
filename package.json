@@ -1,0 +1,9 @@
+{
+  "name": "aurora-house-curling",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node serve.ts",
+    "test": "node tests/physics.test.mjs"
+  }
+}

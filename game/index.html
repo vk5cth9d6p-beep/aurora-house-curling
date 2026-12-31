@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurora House — The Long Night Bonspiel</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b2438' stroke='%23f6cd7c' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23f25c5c'/%3E%3Crect x='22' y='28' width='20' height='7' rx='3' fill='%23ffe5aa'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="stage" data-phase="title">
+  <canvas id="rink-canvas" width="1280" height="720" aria-label="Overhead curling sheet under the northern lights: house, red and blue stones, sweeping brooms, brush trail, end, hammer and score"></canvas>
+
+  <header id="topbar">
+    <div class="brand">
+      <div class="crest" aria-hidden="true"><span>AH</span></div>
+      <div class="brand-type">
+        <p class="eyebrow">MERIDIAN ICE PALACE · SHEET A</p>
+        <h1>AURORA HOUSE</h1>
+      </div>
+    </div>
+
+    <div id="scorebug" aria-live="polite">
+      <div class="bug-side bug-red">
+        <span class="stone-chip"></span>
+        <div class="bug-names"><strong>RED</strong><span>YOU</span></div>
+        <b id="bug-red">0</b>
+      </div>
+      <div class="bug-middle">
+        <div class="bug-line"><span id="bug-end">END 1 / 4</span><i>✦</i><span id="bug-hammer">HAMMER · BLUE</span></div>
+        <div id="bug-note" class="bug-note">FIRST STONE OF THE NIGHT</div>
+      </div>
+      <div class="bug-side bug-blue">
+        <b id="bug-blue">0</b>
+        <div class="bug-names"><strong>BLUE</strong><span>RIVAL</span></div>
+        <span class="stone-chip"></span>
+      </div>
+    </div>
+
+    <nav class="top-actions" aria-label="Match controls">
+      <button id="sound-button" class="ghost-button" type="button"><span class="btn-dot"></span>SOUND ON</button>
+      <button id="help-button" class="ghost-button" type="button">GUIDE</button>
+      <button id="restart-button" class="ghost-button" type="button">NEW MATCH</button>
+    </nav>
+  </header>
+
+  <aside id="match-panel" class="glass-panel" aria-label="Match scoreboard">
+    <p class="panel-kicker">THE MATCH</p>
+    <h2 id="match-title">A long night on Sheet A</h2>
+    <p id="match-blurb" class="panel-lede">Four ends, eight stones each, one glowing house. The team throwing last holds the hammer.</p>
+    <div class="divider-star"><span></span><i>✦</i><span></span></div>
+
+    <div class="scoreboard" aria-live="polite">
+      <div id="score-row-red" class="score-row red active">
+        <span class="big-chip"></span>
+        <div class="score-team"><strong>RED</strong><span>YOU · AT THE DESK</span></div>
+        <b id="score-red">0</b>
+      </div>
+      <div id="score-row-blue" class="score-row blue">
+        <span class="big-chip"></span>
+        <div class="score-team"><strong>BLUE</strong><span>RIVAL · READING ICE</span></div>
+        <b id="score-blue">0</b>
+      </div>
+    </div>
+
+    <div class="mini-facts">
+      <div><span>END</span><strong id="match-end">1 / 4</strong></div>
+      <div><span>HAMMER</span><strong id="match-hammer">BLUE</strong></div>
+      <div><span>DELIVERIES</span><strong id="match-deliveries">0 / 16</strong></div>
+    </div>
+
+    <div class="end-table-wrap">
+      <div class="subhead"><span>END BY END</span><span>TOTAL</span></div>
+      <table id="end-table" aria-label="Score by end">
+        <thead><tr><th>TEAM</th><th>1</th><th>2</th><th>3</th><th>4</th><th>T</th></tr></thead>
+        <tbody>
+          <tr class="row-red"><th>RED</th><td id="red-e1">·</td><td id="red-e2">·</td><td id="red-e3">·</td><td id="red-e4">·</td><td id="red-total">0</td></tr>
+          <tr class="row-blue"><th>BLUE</th><td id="blue-e1">·</td><td id="blue-e2">·</td><td id="blue-e3">·</td><td id="blue-e4">·</td><td id="blue-total">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hammer-block">
+      <div class="subhead"><span>HAMMER TRACK</span><span>LAST STONE</span></div>
+      <div id="hammer-dots" class="hammer-dots">
+        <div data-end="1"><span>1</span><i></i></div>
+        <div data-end="2"><span>2</span><i></i></div>
+        <div data-end="3"><span>3</span><i></i></div>
+        <div data-end="4"><span>4</span><i></i></div>
+      </div>
+    </div>
+
+    <div id="match-story" class="story-card">
+      <span class="story-mark">✦</span>
+      <p id="story-text">Red and Blue trade granite under the northern lights. Sweep hard, aim true.</p>
+    </div>
+
+    <div class="panel-foot"><span>8 STONES A SIDE</span><span>·</span><span>ONE HOUSE</span></div>
+  </aside>
+
+  <aside id="shot-panel" class="glass-panel" aria-label="Shot desk">
+    <p class="panel-kicker">SHOT DESK</p>
+    <h2 id="shot-title">Red to deliver</h2>
+    <p id="shot-copy" class="panel-lede">Read the house, pick your hand, then load the weight.</p>
+
+    <div class="desk-block">
+      <div class="block-head"><span>CURL</span><span class="keycap">Q / E</span></div>
+      <div class="curl-switch">
+        <button id="curl-left" class="curl-btn" type="button"><span class="curl-arrow">↶</span><span>CURL LEFT</span></button>
+        <button id="curl-right" class="curl-btn active" type="button"><span>CURL RIGHT</span><span class="curl-arrow">↷</span></button>
+      </div>
+    </div>
+
+    <div class="desk-block">
+      <div class="block-head"><span>WEIGHT</span><strong id="weight-name">SET WEIGHT</strong></div>
+      <div class="weight-track">
+        <div id="weight-fill" class="weight-fill"></div>
+        <div class="weight-ticks"><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="weight-needle" class="weight-needle"></div>
+      </div>
+      <div class="weight-scale"><span>DRAW</span><span>CONTROL</span><span>TAKE-OUT</span></div>
+      <div class="weight-read"><strong id="weight-value">0%</strong><span id="weight-hint">HOLD MOUSE OR SPACE</span></div>
+    </div>
+
+    <div id="sweep-chip" class="sweep-chip">
+      <div class="sweep-wave" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="sweep-copy"><strong id="sweep-title">HOLD TO SWEEP</strong><span id="sweep-hint">Space or mouse while the stone runs</span></div>
+      <div class="sweep-arrow">≋</div>
+    </div>
+
+    <div class="desk-block keys">
+      <div class="block-head"><span>ICE BOOK</span><span class="keycap">CONTROLS</span></div>
+      <ul class="key-list">
+        <li><kbd>MOUSE</kbd><span>aim across the house</span></li>
+        <li><kbd>HOLD</kbd><span>load weight · release to throw</span></li>
+        <li><kbd>SPACE</kbd><span>hold while sliding to sweep</span></li>
+        <li><kbd>Q / E</kbd><span>change the curling hand</span></li>
+        <li><kbd>P</kbd><span>pause the match</span></li>
+      </ul>
+    </div>
+
+    <div class="panel-foot"><span id="stones-left">RED 8 LEFT</span><span>·</span><span id="throw-counter">STONE 1 OF 16</span></div>
+  </aside>
+
+  <div id="callout" class="callout hidden" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <section id="overlay" class="overlay hidden" data-kind="title" aria-live="polite">
+    <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <div class="overlay-ornament"><span></span><i>✦</i><span></span></div>
+      <p id="overlay-kicker" class="overlay-kicker">MERIDIAN ICE PALACE · SHEET A</p>
+      <h2 id="overlay-title">Aurora House</h2>
+      <p id="overlay-copy" class="overlay-copy">A top-down curling duel of weight, curl and nerve beneath the northern lights.</p>
+      <div id="overlay-score" class="overlay-score"></div>
+      <p id="overlay-note" class="overlay-note"></p>
+      <button id="overlay-action" class="primary-button" type="button">TAKE TO THE ICE</button>
+      <p id="overlay-hint" class="overlay-hint">ENTER / SPACE</p>
+    </div>
+  </section>
+
+  <p id="screen-reader-status" class="sr-only" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
